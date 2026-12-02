@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f7f4e9"><meta name="description" content="Aspect Companies portfolio portal">
-  <title>Overview · Aspect Companies</title><link rel="stylesheet" href="/styles.css?v=20261119-manage-access-sections-4">
+  <title>Overview · Aspect Companies</title><link rel="stylesheet" href="/styles.css?v=20261202-calendar-workspace-1">
 </head>
 <body>
   <div class="app-shell" id="appShell" hidden>
@@ -171,16 +171,19 @@
         <section class="calendar-view" id="calendarView" hidden aria-label="Company calendar">
           <div class="calendar-live-layout">
             <aside class="calendar-agenda-rail" aria-label="Calendar overview">
+              <div class="calendar-workspace-brand"><span class="calendar-workspace-mark" aria-hidden="true">A</span><span><strong>ASPECT COMPANIES</strong><small>Calendar</small></span></div>
+              <button type="button" class="calendar-side-add" id="calendarSideAdd"><span aria-hidden="true">＋</span> Add event</button>
+              <div class="calendar-source-section"><h2>Calendars</h2><div class="calendar-source-list" id="calendarSourceList" role="group" aria-label="Choose a calendar"></div></div>
               <section class="calendar-side-card calendar-upcoming-card" id="calendarUpcoming" aria-labelledby="calendarUpcomingTitle"><span class="calendar-side-eyebrow">UP NEXT</span><h2 id="calendarUpcomingTitle">Loading calendar…</h2><p id="calendarUpcomingMeta"></p><button type="button" class="calendar-side-link" id="calendarUpcomingOpen" hidden>View event <span aria-hidden="true">→</span></button></section>
-              <section class="calendar-side-card calendar-mini-month" aria-labelledby="calendarMiniTitle"><header><h2 id="calendarMiniTitle">Month</h2><div><button type="button" data-calendar-mini-step="-1" aria-label="Previous month">‹</button><button type="button" data-calendar-mini-step="1" aria-label="Next month">›</button></div></header><div class="calendar-mini-weekdays" aria-hidden="true"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div><div class="calendar-mini-days" id="calendarMiniDays" role="group" aria-label="Choose a date"></div></section>
+              <details class="calendar-side-date"><summary>Jump to a date</summary><section class="calendar-side-card calendar-mini-month" aria-labelledby="calendarMiniTitle"><header><h2 id="calendarMiniTitle">Month</h2><div><button type="button" data-calendar-mini-step="-1" aria-label="Previous month">‹</button><button type="button" data-calendar-mini-step="1" aria-label="Next month">›</button></div></header><div class="calendar-mini-weekdays" aria-hidden="true"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div><div class="calendar-mini-days" id="calendarMiniDays" role="group" aria-label="Choose a date"></div></section></details>
               <section class="calendar-side-card calendar-response-card" id="calendarResponseCard" aria-label="Invitation awaiting your response" hidden></section>
-              <section class="calendar-time-tracker panel" id="calendarTimeTracker" aria-labelledby="calendarTimeTrackerTitle"></section>
+              <details class="calendar-side-insights"><summary>Scheduled time</summary><section class="calendar-time-tracker panel" id="calendarTimeTracker" aria-labelledby="calendarTimeTrackerTitle"></section></details>
               <p class="calendar-side-timezone">Times shown in <span id="calendarSideTimeZoneLabel"></span></p>
             </aside>
             <div class="calendar-main-column">
               <div class="calendar-toolbar panel">
                 <div class="calendar-date-nav"><div class="calendar-arrow-group"><button type="button" class="calendar-icon-button" id="calendarPrevious" aria-label="Previous period"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/icons.svg?v=20261003-icon-graphics-2#aspect-icon-chevron-left"></use></svg></button><button type="button" class="calendar-icon-button" id="calendarNext" aria-label="Next period"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/icons.svg?v=20261003-icon-graphics-2#aspect-icon-chevron-right"></use></svg></button></div><h2 id="calendarPeriodTitle">Loading calendar…</h2><button type="button" class="button button-secondary" id="calendarToday">Today</button></div>
-                <div class="calendar-toolbar-controls"><div class="calendar-view-toggle" role="group" aria-label="Calendar view"><button type="button" data-calendar-view="month" aria-pressed="true">Month</button><button type="button" data-calendar-view="week" aria-pressed="false">Week</button><button type="button" data-calendar-view="day" aria-pressed="false">Day</button><button type="button" data-calendar-view="agenda" aria-pressed="false">Agenda</button></div><label class="calendar-filter"><span>Company</span><select id="calendarCompanyFilter" aria-label="Filter events by company"><option value="">All companies</option></select></label><label class="calendar-filter"><span>Selected Teammate</span><select id="calendarPeopleFilter" aria-label="Filter events by selected teammate"><option value="">All people</option></select></label></div>
+                <div class="calendar-toolbar-controls"><div class="calendar-view-toggle" role="group" aria-label="Calendar view"><button type="button" data-calendar-view="month" aria-pressed="true">Month</button><button type="button" data-calendar-view="week" aria-pressed="false">Week</button><button type="button" data-calendar-view="day" aria-pressed="false">Day</button><button type="button" data-calendar-view="agenda" aria-pressed="false">Agenda</button></div><label class="calendar-filter calendar-company-select"><span>Company</span><select id="calendarCompanyFilter" aria-label="Filter events by company"><option value="">All companies</option></select></label><label class="calendar-filter"><span>Person</span><select id="calendarPeopleFilter" aria-label="Filter events by selected teammate"><option value="">All people</option></select></label></div>
               </div>
               <p class="calendar-timezone-note" id="calendarTimeZoneLabel"></p>
               <div class="calendar-legend" id="calendarPeopleLegend" aria-label="People with calendar events"></div>
@@ -333,7 +336,7 @@
   <script src="/clients.js?v=20261009-client-label-alignment-1" defer></script>
   <script src="/project-document-upload.js?v=20261013-upload-context-1" defer></script>
   <script src="/system-development.js?v=20261014-team-project-archive-1" defer></script>
-  <script src="/calendar.js?v=20261016-calendar-event-info-icons-1" defer></script>
+  <script src="/calendar.js?v=20261202-calendar-workspace-1" defer></script>
   <script src="/settings.js?v=20261119-portal-settings-readable-1" defer></script>
   <div class="modal-backdrop profile-unsaved-backdrop" id="profileUnsavedBackdrop" hidden><section class="modal profile-unsaved-modal" role="alertdialog" aria-modal="true" aria-labelledby="profileUnsavedTitle" aria-describedby="profileUnsavedCopy"><span class="eyebrow">UNSAVED CHANGES</span><h2 id="profileUnsavedTitle">Save your profile before leaving?</h2><p id="profileUnsavedCopy">You have changes that haven’t been saved yet.</p><div class="profile-unsaved-actions"><button type="button" class="button button-secondary" id="profileStay">Keep editing</button><button type="button" class="button button-secondary" id="profileDiscard">Leave without saving</button><button type="button" class="button button-primary" id="profileSaveAndLeave">Save and leave</button></div></section></div>
 </body></html>

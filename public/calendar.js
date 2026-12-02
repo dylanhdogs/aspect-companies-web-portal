@@ -323,6 +323,13 @@
     const peopleById=new Map();for(const event of events){for(const person of event.attendees||[])peopleById.set(person.id,person);if(!peopleById.has(event.createdBy))peopleById.set(event.createdBy,{id:event.createdBy,name:event.createdByName,calendarColor:event.color});}
     $('#calendarPeopleLegend').innerHTML=[...peopleById.values()].map(person=>{const color=userColor(person);return'<span class="calendar-legend-person"><i class="calendar-legend-dot '+color+'"></i><span class="calendar-person-avatar calendar-user-color-'+color+'">'+escapeHtml(initials(person.name))+'</span>'+escapeHtml(person.name)+'</span>';}).join('');
   }
+  function renderCalendarSources(){
+    const root=$('#calendarSourceList'),selected=$('#calendarCompanyFilter').value,scope=calendarCompanyContext();
+    if(!root)return;
+    const companies=scope?data.companies.filter(company=>company.id===scope):data.companies;
+    root.innerHTML=(scope?'':'<button type="button" class="calendar-source'+(!selected?' is-active':'')+'" data-calendar-source="" aria-pressed="'+String(!selected)+'"><i class="calendar-source-swatch all" aria-hidden="true"></i><span>All companies</span></button>')+
+      companies.map(company=>'<button type="button" class="calendar-source'+(selected===company.id?' is-active':'')+'" data-calendar-source="'+escapeHtml(company.id)+'" aria-pressed="'+String(selected===company.id)+'"><i class="calendar-source-swatch" aria-hidden="true"></i><span>'+escapeHtml(company.name)+'</span></button>').join('');
+  }
   function renderCalendarSidebar(events,dayIndex){
     const miniTitle=$('#calendarMiniTitle'),miniDays=$('#calendarMiniDays');
     if(miniTitle&&miniDays){
@@ -398,6 +405,7 @@
   }
   function render(){
     const events=filteredEvents();$('#calendarPeriodTitle').textContent=periodTitle();
+    renderCalendarSources();
     const start=view==='month'?weekStart(carrier(cursor.getUTCFullYear(),cursor.getUTCMonth()+1,1)):view==='week'||view==='agenda'?weekStart(cursor):carrier(cursor.getUTCFullYear(),cursor.getUTCMonth()+1,cursor.getUTCDate()),dayCount=view==='month'?42:view==='week'||view==='agenda'?7:1,dates=Array.from({length:dayCount},(_,index)=>addDays(start,index)),dayIndex=buildDayIndex(events,dates);
     const zoneLabel=window.timeZoneLabel?.(timeZone())||timeZone();$('#calendarTimeZoneLabel').textContent='Times shown in '+zoneLabel;$('#calendarSideTimeZoneLabel').textContent=zoneLabel;
     document.querySelectorAll('[data-calendar-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.calendarView===view)));
@@ -548,6 +556,8 @@
     };
   }
   $('#newCalendarEvent').addEventListener('click',()=>openModal(null,defaultCalendarCreateDate(cursor)));
+  $('#calendarSideAdd').addEventListener('click',()=>$('#newCalendarEvent').click());
+  $('#calendarSourceList').addEventListener('click',event=>{const button=event.target.closest('[data-calendar-source]');if(!button)return;const filter=$('#calendarCompanyFilter');if(filter.value===button.dataset.calendarSource)return;filter.value=button.dataset.calendarSource;filter.dispatchEvent(new Event('change',{bubbles:true}));});
   $('#calendarCreateType').addEventListener('change',()=>{$('#calendarTypeContinue').disabled=!$('#calendarCreateType').value;});
   $('#calendarTypeContinue').addEventListener('click',continueCalendarCreate);
   setupCalendarWizard();

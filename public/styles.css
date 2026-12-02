@@ -2926,6 +2926,61 @@ body.authenticated .calendar-day.is-outside .calendar-day-number{color:#6c675a}
 }
 #calendarView .calendar-event-details-info p>.calendar-event-info-icon{width:18px;height:18px;flex:0 0 18px;color:#957a31}
 
+/* Calendar workspace: quiet, full-size grid with a focused Aspect side panel. */
+.page-wrap:has(#calendarView:not([hidden])){max-width:none;padding-inline:clamp(16px,2vw,34px)}
+.page-wrap:has(#calendarView:not([hidden]))>.page-heading{display:none!important}
+#calendarView .calendar-live-layout{grid-template-columns:244px minmax(0,1fr);gap:0;align-items:stretch;min-height:calc(100vh - 110px);border:1px solid #e4dece;border-radius:20px;background:#fffefa;box-shadow:0 12px 32px rgba(48,42,26,.06);overflow:hidden}
+#calendarView .calendar-agenda-rail{position:static;display:flex;flex-direction:column;gap:14px;padding:20px 15px;border-right:1px solid #e9e3d6;background:#fbf9f2}
+#calendarView .calendar-workspace-brand{display:flex;align-items:center;gap:10px;padding:2px 4px 8px;color:#292923}
+#calendarView .calendar-workspace-mark{display:grid;place-items:center;width:35px;height:35px;flex:none;border-radius:11px;background:#292923;color:#e9bf34;font:800 23px/1 Manrope,Arial,sans-serif}
+#calendarView .calendar-workspace-brand>span:last-child{display:grid;gap:2px;min-width:0}
+#calendarView .calendar-workspace-brand strong{font-size:11px;letter-spacing:.11em;white-space:nowrap}
+#calendarView .calendar-workspace-brand small{font-size:14px;color:#706a5d}
+#calendarView .calendar-side-add{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;width:100%;border:0;border-radius:12px;background:#292923;color:#fffefa;font-size:14px;font-weight:750;box-shadow:0 5px 12px rgba(40,37,25,.12)}
+#calendarView .calendar-side-add:hover{background:#48402a}
+#calendarView .calendar-side-add span{font-size:22px;font-weight:400;line-height:1}
+#calendarView .calendar-source-section{padding:10px 3px 4px}
+#calendarView .calendar-source-section h2{margin:0 0 9px;color:#827b6e;font-size:11px;font-weight:800;letter-spacing:.11em;text-transform:uppercase}
+#calendarView .calendar-source-list{display:grid;gap:3px}
+#calendarView .calendar-source{display:flex;align-items:center;gap:10px;min-height:39px;width:100%;padding:7px 9px;border:1px solid transparent;border-radius:10px;background:transparent;color:#413e36;text-align:left;font-size:13px;font-weight:600}
+#calendarView .calendar-source:hover,#calendarView .calendar-source.is-active{border-color:#e7ddbf;background:#f6efdc}
+#calendarView .calendar-source-swatch{width:10px;height:10px;flex:none;border-radius:3px;background:#d8ae2d}
+#calendarView .calendar-source-swatch.all{background:linear-gradient(135deg,#d8ae2d 0 50%,#789563 50%)}
+#calendarView .calendar-upcoming-card{margin-top:8px;border-radius:13px;background:#fffefa;box-shadow:none}
+#calendarView .calendar-side-date,#calendarView .calendar-side-insights{display:block;border-top:1px solid #e9e3d6;padding-top:8px}
+#calendarView .calendar-side-date>summary,#calendarView .calendar-side-insights>summary{min-height:34px;padding:8px 3px;color:#5e584c;font-size:13px;font-weight:700;cursor:pointer}
+#calendarView .calendar-side-date .calendar-mini-month{margin-top:7px;box-shadow:none}
+#calendarView .calendar-side-insights .calendar-time-tracker{margin-top:7px}
+#calendarView .calendar-side-timezone{margin-top:auto}
+#calendarView .calendar-main-column{display:flex;flex-direction:column;gap:0;padding:0;border:0;border-radius:0;background:#fffefa;box-shadow:none}
+#calendarView .calendar-main-column .calendar-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:75px;padding:12px 20px;border-bottom:1px solid #e9e3d6}
+#calendarView .calendar-date-nav{display:flex;flex:0 1 auto;gap:10px}
+#calendarView .calendar-date-nav h2{order:-1;overflow:visible;white-space:nowrap;text-overflow:clip;font-size:20px}
+#calendarView .calendar-arrow-group{order:0}
+#calendarView .calendar-icon-button{width:34px;height:34px;border-color:transparent;background:transparent}
+#calendarView .calendar-icon-button:hover{border-color:#e6ddc9;background:#f7f0dc}
+#calendarView .calendar-date-nav #calendarToday{min-height:34px;padding:6px 11px;font-size:12px}
+#calendarView .calendar-toolbar-controls{display:flex;align-items:center;justify-content:flex-end;gap:10px;width:auto}
+#calendarView .calendar-view-toggle{width:auto;border-radius:10px;background:#f5f2e8}
+#calendarView .calendar-view-toggle button{min-width:56px;height:34px;padding:0 10px;border-radius:8px;font-size:12px}
+#calendarView .calendar-filter{font-size:10px}
+#calendarView .calendar-filter select{min-width:130px;height:37px;border-radius:9px;font-size:12px}
+#calendarView .calendar-company-select{display:none}
+#calendarView .calendar-timezone-note{margin:12px 20px 3px;font-size:12px}
+#calendarView .calendar-legend{min-height:39px;margin:0;padding:2px 20px 7px;border-bottom:1px solid #e9e3d6}
+#calendarView .calendar-legend-person{font-size:12px}
+#calendarView .calendar-main-column .calendar-grid-shell{flex:1;min-height:680px;margin:0;padding:0;border:0;border-radius:0;background:#fffefa;box-shadow:none}
+#calendarView .calendar-month{min-width:680px}
+#calendarView .calendar-month-weekdays{height:44px;background:#faf8f2}
+#calendarView .calendar-month-days{grid-template-rows:repeat(6,minmax(115px,1fr))}
+#calendarView .calendar-day{min-height:115px;padding:7px 8px}
+#calendarView .calendar-day.is-outside{background:#f8f6f1}
+#calendarView .calendar-day.is-today{background:#fff9e7}
+#calendarView .calendar-main-column .calendar-summary{display:none}
+@media(max-width:1100px){#calendarView .calendar-live-layout{grid-template-columns:210px minmax(0,1fr)}#calendarView .calendar-main-column .calendar-toolbar{align-items:flex-start;flex-wrap:wrap}#calendarView .calendar-toolbar-controls{width:100%;justify-content:space-between}}
+@media(max-width:760px){#calendarView .calendar-live-layout{display:block;min-height:0}#calendarView .calendar-agenda-rail{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:15px;border-right:0;border-bottom:1px solid #e9e3d6}#calendarView .calendar-workspace-brand{padding:0}#calendarView .calendar-source-section{padding:0}#calendarView .calendar-source-list{display:flex;overflow-x:auto;gap:6px}#calendarView .calendar-source{width:auto;min-width:max-content}#calendarView .calendar-upcoming-card{margin-top:0}#calendarView .calendar-side-date,#calendarView .calendar-side-insights,#calendarView .calendar-side-timezone{display:none}#calendarView .calendar-response-card{grid-column:1}#calendarView .calendar-main-column .calendar-toolbar{min-height:0;padding:13px}#calendarView .calendar-date-nav{width:100%;justify-content:space-between}#calendarView .calendar-date-nav h2{order:0;font-size:18px}#calendarView .calendar-arrow-group{order:-1}#calendarView .calendar-toolbar-controls{display:flex;flex-wrap:wrap;gap:8px}#calendarView .calendar-view-toggle{flex:1}#calendarView .calendar-view-toggle button{flex:1;min-width:0;font-size:12px}#calendarView .calendar-filter{min-width:135px}#calendarView .calendar-timezone-note{margin:10px 13px 3px}#calendarView .calendar-legend{padding-inline:13px}#calendarView .calendar-main-column .calendar-grid-shell{min-height:520px}}
+@media(max-width:430px){#calendarView .calendar-date-nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:5px}#calendarView .calendar-date-nav h2{font-size:16px}#calendarView .calendar-view-toggle button{padding:0 5px;font-size:11px}#calendarView .calendar-filter{width:100%}#calendarView .calendar-filter select{width:100%}}
+
 /* Aspect Companies portfolio overview: mockup 2 visual corrections */
 body:not(.company-portal-mode){background:#f7f5ed;color:#171a20}
 body:not(.company-portal-mode) .main-content{margin-left:216px;background:#f8f7f1}
@@ -3549,3 +3604,5 @@ body:is(.authenticated,.company-portal-mode) .company-client-searchbar .clients-
 .access-add-person-panel .modal-actions .button{min-height:44px;padding:10px 18px;font-size:14px}
 @container manage-access (max-width:960px){.access-layout{grid-template-columns:minmax(0,1fr);gap:15px}.access-add-person-panel{grid-column:auto}}
 @media(max-width:640px){.access-modal{width:min(100%,640px);padding:18px 14px}.access-modal>.modal-intro{font-size:13px}.access-panel,.access-panel.system-development-access-admin{padding:16px}.access-panel-heading h3,.access-modal h3{font-size:17px}.access-add-person-panel .access-panel-heading{display:block}.access-add-person-panel .access-panel-heading>p{margin-top:7px}.access-add-person-panel .form-grid,.access-add-person-panel .company-access-picker{grid-template-columns:minmax(0,1fr)}.access-users-panel .managed-user .user-row{display:flex;flex-wrap:wrap;gap:9px}.access-users-panel .user-info{flex:1 1 calc(100% - 48px)}.access-users-panel .role-chip,.access-users-panel .account-state{margin-left:45px}.access-users-panel .account-state{margin-left:0}.access-users-panel .user-actions{padding-left:0}.access-users-panel .user-actions button{flex:1 1 120px}.system-development-access-row{flex-wrap:wrap}.system-development-access-row>span{flex:1 1 180px}.system-development-access-row button{min-width:0;flex:1 1 130px}}
+body:is(.authenticated,.company-portal-mode):has(#calendarView:not([hidden])) .page-wrap>.page-heading{display:none!important}
+body:is(.authenticated,.company-portal-mode):has(#calendarView:not([hidden])) .page-wrap{max-width:none;padding:14px clamp(14px,2vw,34px) 24px!important}
