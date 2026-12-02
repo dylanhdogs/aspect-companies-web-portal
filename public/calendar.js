@@ -2,6 +2,7 @@
   const WEEKDAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   const HOUR_START = 8, HOUR_END = 18, HOUR_HEIGHT = 72;
   let view = window.matchMedia?.('(max-width: 820px), (max-width: 1024px) and (max-height: 520px)')?.matches?'agenda':'month', cursor = null, data = { companies: [], people: [], events: [] }, activeTimeZone='';
+  let calendarAutoCollapsedNav=false,calendarNavToggle=false;
   let requestSequence = 0, loadedRange = '', loadedScope = '', previousView = null, previousCalendarScope = '', previousCalendarActive = false, renderedCurrentTimeDate = '';
   const selectedAttendeeIds = new Set();let externalGuests=[],calendarSelectedClientId='',autoFilledClientPhone='',pendingCalendarCreate=null,editingCalendarEventId=null,editingCalendarUpdatedAt=null;
   const attendeePeopleByCompany = new Map();
@@ -549,6 +550,8 @@
     if(typeof originalSync==='function')window.syncWorkspaceView=function(){
       originalSync.apply(this,arguments);const companyPortalCalendar=state.view==='companyWorkspace'&&state.activeCompanyWorkspaceTab==='calendar',active=state.view==='calendar'||companyPortalCalendar;
       $('#dashboardContent').hidden=active||state.view!=='overview';$('#tasksView').hidden=active||state.view!=='tasks';$('#activityView').hidden=active||state.view!=='activity';$('#companyWorkspaceView').hidden=state.view!=='companyWorkspace';$('#companyWorkspacePanel').hidden=companyPortalCalendar;$('#calendarView').hidden=!active;$('#newCalendarEvent').hidden=!active;
+      if(active&&!previousCalendarActive&&window.innerWidth>1024&&!$('#appShell').classList.contains('nav-collapsed')){calendarNavToggle=true;$('#mobileMenu').click();calendarNavToggle=false;calendarAutoCollapsedNav=true;}
+      if(!active&&previousCalendarActive&&calendarAutoCollapsedNav){if($('#appShell').classList.contains('nav-collapsed')&&window.innerWidth>1024){calendarNavToggle=true;$('#mobileMenu').click();calendarNavToggle=false;}calendarAutoCollapsedNav=false;}
       const company=companyPortalCalendar?state.companies.find(item=>item.id===state.activeCompanyWorkspaceId)||state.companies.find(item=>item.id===state.user?.activeCompanyId):null,rootCompany=state.companies.find(item=>!item.parentId);
       if(active){$('#breadcrumbCurrent').textContent=companyPortalCalendar&&company?company.name+' · Calendar':'Calendar';$('#pageTitle').textContent=companyPortalCalendar&&company?company.name+' calendar':'Company calendar';$('#pageSubtitle').textContent=companyPortalCalendar&&company?'Team schedule for '+company.name+'.':'Team schedule across all companies.';$('#addCompany').hidden=true;$('#newTask').hidden=true;}
       const scope=calendarCompanyContext();if(active&&(!previousCalendarActive||previousView!==state.view||previousCalendarScope!==scope))loadCalendar();
@@ -556,6 +559,7 @@
     };
   }
   $('#newCalendarEvent').addEventListener('click',()=>openModal(null,defaultCalendarCreateDate(cursor)));
+  $('#mobileMenu').addEventListener('click',()=>{if(!calendarNavToggle)calendarAutoCollapsedNav=false;});
   $('#calendarSideAdd').addEventListener('click',()=>$('#newCalendarEvent').click());
   $('#calendarSourceList').addEventListener('click',event=>{const button=event.target.closest('[data-calendar-source]');if(!button)return;const filter=$('#calendarCompanyFilter');if(filter.value===button.dataset.calendarSource)return;filter.value=button.dataset.calendarSource;filter.dispatchEvent(new Event('change',{bubbles:true}));});
   $('#calendarCreateType').addEventListener('change',()=>{$('#calendarTypeContinue').disabled=!$('#calendarCreateType').value;});
